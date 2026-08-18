@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeForge v2 — Next-Gen Precision Hub & Arcade</title>
+  <meta name="description" content="Ultimate typing speed & accuracy trainer featuring competitive analytics, visual key matrix heatmap, audio synthesizer, and pro arcade typing games.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-theme="dark">
+
+  <header>
+    <!-- Row 1: Brand Identity + Primary Nav -->
+    <div class="header-row-1">
+      <div class="brand">
+        ⌨️ TypeForge <span class="phase-badge">Esports Engine v2</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button id="btn-open-profile" class="btn-action" style="padding: 5px 12px; font-size: 12px; border-color: var(--accent-orange); color: var(--accent-orange);">👤 My Profile</button>
+        <button id="btn-leaderboard" class="btn-action" style="padding: 5px 12px; font-size: 12px; border-color: var(--accent-green); color: var(--accent-green);">🏆 Leaderboard</button>
+        <button id="btn-open-mp" class="btn-action" style="padding: 5px 12px; font-size: 12px; border-color: var(--accent-purple); color: var(--accent-purple);">⚔️ Multiplayer</button>
+        <button id="btn-zen-toggle" class="btn-action" style="padding: 5px 12px; font-size: 12px;">🧘 Zen Focus</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Settings + Player Status -->
+    <div class="header-row-2">
+      <div class="header-settings-group">
+        <select id="theme-select" class="btn-action" style="padding: 5px 10px; font-size: 11px; outline: none; cursor: pointer;">
+          <option value="dark">🌑 Obsidian Dark</option>
+          <option value="cyberpunk">🌆 Cyberpunk Neon</option>
+          <option value="matrix">🟢 Retro Terminal</option>
+        </select>
+
+        <select id="difficulty-select" class="btn-action" style="padding: 5px 10px; font-size: 11px; outline: none; cursor: pointer; border-color: var(--accent-cyan);">
+          <option value="basic">🟢 Level: Basic</option>
+          <option value="beginner" selected>🟡 Level: Beginner</option>
+          <option value="advanced">🟠 Level: Advanced</option>
+          <option value="pro">🔴 Level: Professional</option>
+        </select>
+        
+        <select id="sound-preset-select" class="btn-action" style="padding: 5px 10px; font-size: 11px; outline: none; cursor: pointer;">
+          <option value="mechanical">🔊 Mechanical Switch</option>
+          <option value="typewriter">🖨️ Vintage Typewriter</option>
+          <option value="laser">⚡ Cyber Laser</option>
+        </select>
+
+        <button id="btn-sound-toggle" class="btn-action" style="padding: 5px 10px; font-size: 11px;">🔊 Sound: ON</button>
+      </div>
+
+      <div id="rank-display" style="font-size: 13px; color: var(--accent-orange); font-weight: 600;">
+        👑 Grandmaster (158156 XP)
+      </div>
+    </div>
+  </header>
+
+  <!-- Lifetime Banner -->
+  <div class="lifetime-banner">
+    <span>🏆 Best Net: <b id="best-net-stat">0 WPM</b></span>
+    <span>📊 Avg Acc: <b id="avg-acc-stat">0%</b></span>
+    <span>⏱️ Avg Latency: <b id="avg-latency-stat">0 ms</b></span>
+    <span>🎯 Total Tests: <b id="total-tests-stat">0</b></span>
+  </div>
+
+  <!-- Live Metrics -->
+  <div class="metrics-bar">
+    <div class="metric-card highlight">
+      <div class="label">Net WPM</div>
+      <div class="val" id="net-wpm">0</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Gross WPM</div>
+      <div class="val" id="gross-wpm">0</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Accuracy</div>
+      <div class="val" id="acc-val">100%</div>
+    </div>
+    <div class="metric-card latency">
+      <div class="label">Key Latency</div>
+      <div class="val" id="live-latency">-- ms</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Time Left</div>
+      <div class="val" id="timer-val">15s</div>
+    </div>
+  </div>
+
+  <!-- Advanced AI Coach Message -->
+  <div class="coach-card">
+    <div id="coach-message">
+      🤖 <b>AI Coach:</b> Platform ready. Focus on steady rhythm without hesitation.
+    </div>
+  </div>
+
+  <!-- Unified Controls Bar -->
+  <div class="controls-bar">
+    <div class="btn-group">
+      <button class="btn-mode active" data-type="sprint" data-val="15">15s</button>
+      <button class="btn-mode" data-type="sprint" data-val="30">30s</button>
+      <button class="btn-mode" data-type="sprint" data-val="60">60s</button>
+      <button class="btn-mode" data-type="burst" data-val="10">⚡ Burst (10W)</button>
+      <button class="btn-mode" data-type="code" data-val="code">💻 Code Mode</button>
+      <button class="btn-mode" data-type="dev" data-val="dev">🛠️ Dev Mode</button>
+      <button class="btn-mode" data-type="custom" data-val="custom">📝 Custom Text</button>
+      <button class="btn-mode" data-type="daily" data-val="daily">📅 Daily Challenge</button>
+      <button class="btn-mode" data-type="adaptive" data-val="adaptive">🧠 Adaptive</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="racer">🏎️ Nitro Racer</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="invaders">👾 Invaders</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="wordfall">🍉 Fruit Slicer</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="slope">⚽ Slope Runner</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="hangman">🪢 Hangman</button>
+      <button class="btn-mode arcade-toggle" data-type="arcade" data-val="fastmath">🔢 Fast Math</button>
+    </div>
+    <span style="font-size: 12px; color: var(--text-dim);">Tab / Esc to restart</span>
+  </div>
+
+  <!-- Typing Arena Container with Particle Canvas -->
+  <div class="type-container" id="type-box">
+    <canvas id="particle-canvas"></canvas>
+    <div id="text-display"></div>
+    <input 
+      type="password" 
+      id="hidden-input" 
+      autocomplete="off" 
+      autocorrect="off" 
+      autocapitalize="off" 
+      spellcheck="false"
+      data-gramm="false"
+      data-gramm_editor="false"
+      data-enable-grammarly="false"
+      aria-autocomplete="none"
+    >
+  </div>
+
+  <!-- Arcade Viewport Container -->
+  <div class="arcade-viewport" id="arcade-box" style="display: none;">
+    <canvas id="arcadeCanvas" width="950" height="260"></canvas>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn-action" id="btn-reset">↺ Restart Session</button>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn-action" id="btn-export">📥 Backup JSON</button>
+      <button class="btn-action" id="btn-export-csv">📊 Export CSV</button>
+      <label class="btn-action" style="cursor: pointer;">
+        📤 Restore JSON
+        <input type="file" id="file-import" accept=".json" style="display: none;">
+      </label>
+    </div>
+  </div>
+
+  <!-- Achievement Badges Showcase -->
+  <div class="badges-container">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="font-size: 14px; color: #fff;">🎖️ Achievement Hall</h3>
+      <span style="font-size: 11px; color: var(--accent-cyan);" id="unlocked-badge-count">0 / 6 Unlocked</span>
+    </div>
+    <div class="badges-grid" id="badges-matrix"></div>
+  </div>
+
+  <!-- Interactive Keyboard Heatmap -->
+  <div class="keyboard-section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <h3 style="font-size: 14px; color: #fff;">⌨️ Visual Key Matrix & Heatmap</h3>
+      <span style="font-size: 11px; color: var(--text-dim);">Green: Accurate | Red: Weak Keys</span>
+    </div>
+    <div class="keyboard-container" id="visual-keyboard"></div>
+  </div>
+
+  <!-- Finger-Level Analytics Panel -->
+  <div class="badges-container" style="margin-top: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <h3 style="font-size: 14px; color: #fff;">🧬 Finger-Level Workload & Accuracy</h3>
+      <span style="font-size: 11px; color: var(--accent-orange);">Left & Right Hand Breakdown</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;" id="finger-analytics-grid">
+      <!-- Dynamic Finger Stats -->
+    </div>
+  </div>
+
+  <!-- Trajectory Chart -->
+  <div class="chart-section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h3 style="font-size: 14px; color: #fff;">📈 Velocity Trajectory</h3>
+      <div style="display: flex; gap: 14px; font-size: 11px; font-family: var(--font-mono);">
+        <span style="color: var(--accent-green);">● Net WPM</span>
+        <span style="color: var(--accent-cyan);">● Accuracy (%)</span>
+        <span style="color: var(--accent-purple);">● Latency (x0.4 ms)</span>
+      </div>
+    </div>
+    <div class="chart-canvas-container">
+      <canvas id="progressChart" width="910" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Diagnostics -->
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h4 style="color: var(--accent-red);">⚠️ Problem Keys (&lt;85%)</h4>
+      <div class="badge-chip-list" id="weak-keys-list">
+        <span style="font-size: 11px; color: var(--text-dim);">No weak keys detected.</span>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <h4 style="color: var(--accent-yellow);">⚡ Weak Bigrams (&lt;85%)</h4>
+      <div class="badge-chip-list" id="weak-bigrams-list">
+        <span style="font-size: 11px; color: var(--text-dim);">Smooth transitions.</span>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <h4 style="color: var(--accent-purple);">🐌 Slow Latency (&gt;220ms)</h4>
+      <div class="badge-chip-list" id="slow-transitions-list">
+        <span style="font-size: 11px; color: var(--text-dim);">Fast finger speed.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Logs -->
+  <div class="history-section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h3 style="font-size: 14px; color: #fff;">📋 Session Logs</h3>
+      <button id="btn-clear" style="background:none; border:none; color:var(--accent-red); cursor:pointer; font-size:12px;">Clear History</button>
+    </div>
+    <table id="history-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Mode</th>
+          <th>Net WPM</th>
+          <th>Gross WPM</th>
+          <th>Accuracy</th>
+          <th>Avg Latency</th>
+        </tr>
+      </thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Result Summary Modal -->
+  <div class="modal-overlay" id="result-modal">
+    <div class="modal-card">
+      <div class="modal-title">Session Complete 🎉</div>
+      <div class="modal-subtitle" id="modal-mode-label">Mode: 15s Sprint</div>
+      
+      <div class="modal-stats-grid">
+        <div class="modal-stat-box highlight">
+          <div class="lbl">Net Velocity</div>
+          <div class="num" id="modal-net-wpm">0 WPM</div>
+        </div>
+        <div class="modal-stat-box cyan">
+          <div class="lbl">Accuracy</div>
+          <div class="num" id="modal-accuracy">100%</div>
+        </div>
+        <div class="modal-stat-box">
+          <div class="lbl">Gross WPM</div>
+          <div class="num" id="modal-gross-wpm">0</div>
+        </div>
+        <div class="modal-stat-box purple">
+          <div class="lbl">Flight Latency</div>
+          <div class="num" id="modal-latency">-- ms</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="modal-btn-retry">↻ Play Again (Tab)</button>
+        <button class="modal-btn" id="modal-btn-share">🔗 Share Result</button>
+        <button class="modal-btn" id="modal-btn-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Profile Modal -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="profile-modal-card">
+      <div class="profile-header">
+        <div>
+          <div class="profile-name" id="profile-username">Typist Pro</div>
+          <div style="font-size: 11px; color: var(--text-dim); margin-top: 2px;">Public Profile Hub (/u/typist)</div>
+        </div>
+        <div class="profile-rank-badge" id="profile-rank-title">🌱 Grandmaster</div>
+      </div>
+
+      <div class="profile-stats-grid">
+        <div class="profile-stat-box">
+          <div class="lbl">Best Speed</div>
+          <div class="val" id="prof-best-wpm">0 WPM</div>
+        </div>
+        <div class="profile-stat-box">
+          <div class="lbl">Avg Accuracy</div>
+          <div class="val" id="prof-avg-acc">0%</div>
+        </div>
+        <div class="profile-stat-box">
+          <div class="lbl">Total Tests</div>
+          <div class="val" id="prof-total-tests">0</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button class="modal-btn primary" id="btn-copy-profile-link">📋 Copy Profile Link</button>
+        <button class="modal-btn" id="modal-btn-profile-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-overlay" id="leaderboard-modal">
+    <div class="profile-modal-card" style="max-width: 600px;">
+      <div class="profile-header">
+        <div class="profile-name">🏆 Global Leaderboard</div>
+        <div class="profile-rank-badge">Top Typists</div>
+      </div>
+      <div style="max-height: 250px; overflow-y: auto; margin-bottom: 16px;">
+        <table id="leaderboard-table" style="width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--font-mono);">
+          <thead>
+            <tr style="color: var(--text-dim); border-bottom: 1px solid var(--border-color);">
+              <th style="padding: 6px; text-align: left;">Rank</th>
+              <th style="padding: 6px; text-align: left;">Typist</th>
+              <th style="padding: 6px; text-align: right;">Net WPM</th>
+              <th style="padding: 6px; text-align: right;">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Dynamic entries -->
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button class="modal-btn" id="modal-btn-lb-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multiplayer Modal -->
+  <div class="modal-overlay" id="multiplayer-modal">
+    <div class="profile-modal-card" style="max-width: 450px; text-align: center;">
+      <div class="profile-header">
+        <div class="profile-name">⚔️ Multiplayer PvP Lobby</div>
+        <div class="profile-rank-badge">Live Arena</div>
+      </div>
+      <div style="margin: 20px 0; color: var(--text-main); font-size: 13px;">
+        Create a private room or join your friend's room via code to race in real-time!
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+        <button class="modal-btn primary" id="btn-create-room">Create Room</button>
+        <input type="text" id="room-code-input" placeholder="Room Code" style="background: var(--bg-color); border: 1px solid var(--border-color); color: #fff; padding: 8px; border-radius: 6px; font-family: var(--font-mono); width: 130px; text-align: center;">
+        <button class="modal-btn" id="btn-join-room">Join</button>
+      </div>
+      <div id="room-status-box" style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-green); margin-bottom: 15px;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button class="modal-btn" id="modal-btn-mp-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+<!-- Run this or insert into btn-group: <button class="btn-mode" data-type="curriculum" data-val="1">📚 Level 1: Home Row</button> -->
